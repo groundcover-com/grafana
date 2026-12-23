@@ -3,7 +3,6 @@
 # to maintain formatting of multiline commands in vscode, add the following to settings.json:
 # "docker.languageserver.formatter.ignoreMultilineInstructions": true
 
-ARG GF_VERSION=12.4.12
 ARG GO_IMAGE=go-builder-base
 ARG JS_IMAGE=js-builder-base
 ARG JS_PLATFORM=linux/amd64
@@ -14,9 +13,9 @@ ARG JS_SRC=js-builder
 
 # Dependabot cannot update dependencies listed in ARGs
 # By using FROM instructions we can delegate dependency updates to dependabot
-FROM alpine:3.24.2 AS alpine-base
+FROM alpine:3.24.4 AS alpine-base
 FROM ubuntu:24.04 AS ubuntu-base
-FROM --platform=${JS_PLATFORM} golang:1.26.11-alpine AS go-builder-base
+FROM golang:1.26.12-alpine AS go-builder-base
 FROM --platform=${JS_PLATFORM} node:24-alpine AS js-builder-base
 # Javascript build stage
 FROM --platform=${JS_PLATFORM} ${JS_IMAGE} AS js-builder
@@ -58,13 +57,12 @@ COPY emails emails
 RUN yarn ${JS_YARN_BUILD_FLAG}
 
 # Golang build stage
-FROM --platform=${JS_PLATFORM} ${GO_IMAGE} AS go-builder
+FROM ${GO_IMAGE} AS go-builder
 
 ARG COMMIT_SHA=""
 ARG BUILD_BRANCH=""
 ARG GO_BUILD_TAGS="oss"
 ARG WIRE_TAGS="oss"
-ARG TARGETARCH
 
 RUN if grep -i -q alpine /etc/issue; then \
   apk add --no-cache \
@@ -107,8 +105,7 @@ ENV BUILD_BRANCH=${BUILD_BRANCH}
 
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
-    GOARCH=${TARGETARCH} make build-go GO_BUILD_TAGS=${GO_BUILD_TAGS} WIRE_TAGS=${WIRE_TAGS} && \
-    cp bin/linux/${TARGETARCH}/grafana* bin/
+    make build-go GO_BUILD_TAGS=${GO_BUILD_TAGS} WIRE_TAGS=${WIRE_TAGS}
 
 RUN mkdir -p data/plugins-bundled
 
@@ -274,44 +271,3 @@ ENTRYPOINT [ "/run.sh" ]
 # Default stage — alpine. Builds without --target produce an alpine image.
 # Use --target=final-ubuntu to build the ubuntu variant instead.
 FROM final-alpine
-
-FROM grafana/grafana:${GF_VERSION}-ubuntu AS upstream-ubuntu
-
-# groundcover image: this build's Ubuntu runtime with the bundled plugins.
-# Kept as the last stage so builds without --target produce it (CI also passes target: groundcover).
-FROM final-ubuntu AS groundcover
-
-USER 0
-
-COPY --from=upstream-ubuntu /run.sh /.grafana-version /
-COPY --from=upstream-ubuntu /usr/share/grafana/conf ./conf
-COPY --from=upstream-ubuntu /usr/share/grafana/LICENSE ./
-
-# Keep assets served at upstream URLs that the fork's frontend build doesn't emit.
-RUN --mount=type=bind,from=upstream-ubuntu,source=/usr/share/grafana/public,target=/tmp/upstream-public \
-    tar -C /tmp/upstream-public -cf - . | tar -C ./public --skip-old-files -xpf -
-
-ARG TARGETARCH
-ARG GF_UID="472"
-
-ENV GF_PLUGIN_DIR="/usr/share/grafana/plugins" \
-    GF_PATHS_PLUGINS="/usr/share/grafana/plugins"
-
-RUN apt-get update && \
-    apt-get upgrade -y && \
-    apt-get install -y unzip gpgv openssl libssl3 && \
-    apt-get autoremove -y && \
-    rm -rf /var/lib/apt/lists/*
-
-COPY grafana-clickhouse-datasource-linux-${TARGETARCH}.zip /tmp/grafana-clickhouse-datasource.zip
-COPY victoriametrics-metrics-datasource-linux-${TARGETARCH}.zip /tmp/victoriametrics-metrics-datasource.zip
-
-RUN mkdir -p ${GF_PLUGIN_DIR} && \
-    chmod -R 777 ${GF_PLUGIN_DIR} && \
-    unzip /tmp/grafana-clickhouse-datasource.zip -d ${GF_PLUGIN_DIR} && \
-    rm /tmp/grafana-clickhouse-datasource.zip && \
-    unzip /tmp/victoriametrics-metrics-datasource.zip -d ${GF_PLUGIN_DIR} && \
-    rm /tmp/victoriametrics-metrics-datasource.zip && \
-    grafana cli plugins install marcusolsson-treemap-panel 2.0.1
-
-USER "$GF_UID"

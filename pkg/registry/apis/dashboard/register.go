@@ -495,6 +495,16 @@ func (b *DashboardsAPIBuilder) validateUpdate(ctx context.Context, a admission.A
 		}
 	}
 
+	// "general" and "" both name the root folder, so normalize it before the access checks.
+	oldFolderUID := toAuthzFolderUID(oldAccessor.GetFolder())
+	newFolderUID := toAuthzFolderUID(newAccessor.GetFolder())
+	// Validate that a move between folders does not raise user's permission on the dashboard.
+	if newFolderUID != oldFolderUID {
+		if err := b.checkMoveAccess(ctx, a.GetNamespace(), newAccessor.GetName(), oldFolderUID, newFolderUID); err != nil {
+			return err
+		}
+	}
+
 	// Validate refresh interval
 	if err := b.dashboardService.ValidateDashboardRefreshInterval(b.minRefreshInterval, refresh); err != nil {
 		return apierrors.NewBadRequest(err.Error())
@@ -791,9 +801,10 @@ func (b *DashboardsAPIBuilder) storageForVersion(
 	// Legacy only (for now) and only v0alpha1
 	if snapshots != nil && dashboards.GroupVersion().Version == "v0alpha1" {
 		snapshotLegacyStore := &snapshot.SnapshotLegacyStore{
-			ResourceInfo: *snapshots,
-			Service:      b.snapshotService,
-			Namespacer:   b.namespacer,
+			ResourceInfo:  *snapshots,
+			Service:       b.snapshotService,
+			Namespacer:    b.namespacer,
+			AccessControl: b.accessControl,
 		}
 		storage[snapshots.StoragePath()] = snapshotLegacyStore
 		storage[snapshots.StoragePath("dashboard")], err = snapshot.NewDashboardREST(dashboards, b.snapshotService)
