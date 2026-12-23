@@ -1,4 +1,4 @@
-go 1.26.6
+go 1.26.12
 
 // The `skip:golangci-lint` comment tag is used to exclude the package from the `golangci-lint` GitHub Action.
 // The module at the root of the repo (`.`) is excluded because ./pkg/... is included manually in the `golangci-lint` configuration.
@@ -39,6 +39,6 @@ use (
 	./pkg/storage/unified/resource/kv
 )
 
-replace github.com/prometheus/alertmanager => github.com/grafana/prometheus-alertmanager v0.25.1-0.20260112162805-d29cc9cf7f0f
+replace github.com/prometheus/alertmanager => github.com/grafana/prometheus-alertmanager v0.25.1-0.20261222134347-59fbb340b1e3
 
-replace github.com/grafana/alerting => github.com/groundcover-com/alerting v0.0.7
+replace github.com/grafana/alerting => github.com/groundcover-com/alerting v0.0.8

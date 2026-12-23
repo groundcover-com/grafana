@@ -24,7 +24,11 @@ If `.groundcover/deps.txt` already has an `alerting <that version> …` line, sk
 3. Merge, then tag the merge commit with the next `v0.0.N` and push the tag. Never move or re-create a released tag: the Go checksum database caches it.
 4. Add `alerting <upstream pseudo-version> v0.0.N` to `deps.txt`. The carry stops if the mapping is missing.
 
+For a new pin on a line that already has a release (12.4.12 → 12.4.18), merge the upstream line branch at the pinned commit into `grafana-v<line>.x` instead. Check that the diff against the pin is still `Mutes` only, push, and tag that commit.
+
 ## 3. Run the carry
+
+The stack branch must hold everything merged to `groundcover-main` since the last carry: `git diff --stat gc/<old> origin/groundcover-main` must print nothing. If it prints files, fold each change into its feature commit (a new feature gets its own `gc(...)` commit) and regenerate `gc(carry)` until the trees match.
 
 From the current stack branch (`gc/<old>`):
 

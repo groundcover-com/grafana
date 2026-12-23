@@ -3,7 +3,7 @@
 # to maintain formatting of multiline commands in vscode, add the following to settings.json:
 # "docker.languageserver.formatter.ignoreMultilineInstructions": true
 
-ARG GF_VERSION=12.4.12
+ARG GF_VERSION=12.4.18
 ARG GO_IMAGE=go-builder-base
 ARG JS_IMAGE=js-builder-base
 ARG JS_PLATFORM=linux/amd64
@@ -14,9 +14,9 @@ ARG JS_SRC=js-builder
 
 # Dependabot cannot update dependencies listed in ARGs
 # By using FROM instructions we can delegate dependency updates to dependabot
-FROM alpine:3.24.2 AS alpine-base
+FROM alpine:3.24.4 AS alpine-base
 FROM ubuntu:24.04 AS ubuntu-base
-FROM --platform=${JS_PLATFORM} golang:1.26.11-alpine AS go-builder-base
+FROM --platform=${JS_PLATFORM} golang:1.26.12-alpine AS go-builder-base
 FROM --platform=${JS_PLATFORM} node:24-alpine AS js-builder-base
 # Javascript build stage
 FROM --platform=${JS_PLATFORM} ${JS_IMAGE} AS js-builder

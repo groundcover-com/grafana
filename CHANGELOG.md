@@ -1,3 +1,92 @@
+<!-- 12.4.18 START -->
+
+# 12.4.18 (2026-12-22)
+
+### Security
+
+- Security: Fix CVE-2026-110329
+- Security: Fix CVE-2026-111019
+- Security: Fix CVE-2026-130388
+- Security: Fix CVE-2026-130389
+- Security: Fix CVE-2026-142621
+
+<!-- 12.4.18 END -->
+<!-- 12.4.17 START -->
+
+# 12.4.17 (2026-12-08)
+
+### Security
+
+- Security: Fix CVE-2026-111006
+- Security: Fix CVE-2026-88965
+- Security: Fix CVE-2026-89048
+
+<!-- 12.4.17 END -->
+<!-- 12.4.16 START -->
+
+# 12.4.16 (2026-11-24)
+
+### Security
+
+- Security: Fix CVE-2026-107561
+- Security: Fix CVE-2026-88943
+- Security: Fix CVE-2026-88960
+- Security: Fix CVE-2026-107561
+- Security: Fix CVE-2026-88943
+- Security: Fix CVE-2026-88960
+
+<!-- 12.4.16 END -->
+<!-- 12.4.15 START -->
+
+# 12.4.15 (2026-11-10)
+
+### Security
+
+- Security: Fix CVE-2026-102589
+- Security: Fix CVE-2026-106472
+- Security: Fix CVE-2026-106475
+- Security: Fix CVE-2026-107365
+- Security: Fix CVE-2026-107509
+- Security: Fix CVE-2026-111000
+- Security: Fix CVE-2026-81843
+- Security: Fix CVE-2026-82014
+
+### Features and enhancements
+
+- **DateTime:** Bump moment-timezone to 0.6.6 for 2026 time zone changes [#136947](https://github.com/grafana/grafana/pull/136947), [@joshhunt](https://github.com/joshhunt)
+
+<!-- 12.4.15 END -->
+<!-- 12.4.14 START -->
+
+# 12.4.14 (2026-10-27)
+
+### Security
+
+- Security: Fix CVE-2026-100105
+- Security: Fix CVE-2026-88858
+- Security: Fix CVE-2026-88967
+
+<!-- 12.4.14 END -->
+<!-- 12.4.13 START -->
+
+# 12.4.13 (2026-10-13)
+
+### Security
+
+- Security: Fix CVE-2026-15577
+- Security: Fix CVE-2026-33374
+- Security: Fix CVE-2026-93294
+
+### Features and enhancements
+
+- **Alerting:** Strip sensitive headers from oauth2 cross-host redirects [#134424](https://github.com/grafana/grafana/pull/134424), [@JacobsonMT](https://github.com/JacobsonMT)
+- **Dashboard:** Fall back when collection deletion is unsupported (#128259) [#134229](https://github.com/grafana/grafana/pull/134229), [@bestend](https://github.com/bestend)
+
+### Bug fixes
+
+- **CVE-2026-92539:** IAM: Fix CVE-2026-92539: Scim endpoints (Enterprise)
+
+<!-- 12.4.13 END -->
 <!-- 12.4.12 START -->
 
 # 12.4.12 (2026-09-29)

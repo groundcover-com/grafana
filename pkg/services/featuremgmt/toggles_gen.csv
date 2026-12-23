@@ -294,4 +294,4 @@ Created,Name,Stage,Owner,requiresDevMode,RequiresRestart,FrontendOnly
 2026-02-11,alertingIgnorePendingForNoDataAndError,experimental,@grafana/alerting-squad,false,false,false
 2026-07-28,authzListFoldersViaSearch,experimental,@grafana/identity-access-team,false,false,false
 2026-07-28,libraryElementsFolderTreeViaSearch,experimental,@grafana/identity-access-team,false,false,false
-2026-10-02,disableInstanceStore,experimental,@groundcover/groundcover,false,true,false
+2026-12-23,disableInstanceStore,experimental,@groundcover/groundcover,false,true,false
