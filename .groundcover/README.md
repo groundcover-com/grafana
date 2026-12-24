@@ -15,6 +15,7 @@
 | `gc(theatre)` permissions | theatre | org admins without org/team write (`api/gc_accesscontrol.go`), editors get alert provisioning |
 | `gc(theatre)` UI | theatre | hidden org switcher, closed menu, NoData/Error → OK defaults, `.*` All value |
 | `gc(theatre)` multi-org sync | theatre | Alertmanager configs applied outside the multi-org lock (`notifier/gc_multiorg_sync.go`) |
+| `gc(theatre)` provisioning lookup | theatre | the legacy dashboard API looks up provisioning data in the request's org only, not in every org; drop once the target tag contains upstream #140561 |
 | `gc(theatre)` backport | theatre | upstream #95387; dropped automatically once the target tag contains it |
 | `gc(tools)` | — | this directory and `carry-upstream.yaml` |
 | `gc(carry)` | — | regenerated on every carry: base tag, go.mod/go.sum from `deps.txt`, generated feature toggles |

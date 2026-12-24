@@ -473,13 +473,6 @@ func TestGetProvisionedDashboardDataByDashboardID(t *testing.T) {
 	ctx, k8sCliMock := setupK8sDashboardTests(service)
 	provisioningTimestamp := int64(1234567)
 	k8sCliMock.On("GetNamespace", mock.Anything, mock.Anything).Return("default")
-	k8sCliMock.On("Search", mock.Anything, int64(1), mock.Anything).Return(&resourcepb.ResourceSearchResponse{
-		Results: &resourcepb.ResourceTable{
-			Columns: []*resourcepb.ResourceTableColumnDefinition{},
-			Rows:    []*resourcepb.ResourceTableRow{},
-		},
-		TotalHits: 0,
-	}, nil)
 	k8sCliMock.On("Search", mock.Anything, int64(2), mock.Anything).Return(&resourcepb.ResourceSearchResponse{
 		Results: &resourcepb.ResourceTable{
 			Columns: []*resourcepb.ResourceTableColumnDefinition{
@@ -537,7 +530,7 @@ func TestGetProvisionedDashboardDataByDashboardID(t *testing.T) {
 		},
 		TotalHits: 1,
 	}, nil)
-	dash, err := service.GetProvisionedDashboardDataByDashboardID(ctx, 1)
+	dash, err := service.GetProvisionedDashboardDataByDashboardID(ctx, 2, 1)
 	require.NoError(t, err)
 	require.Equal(t, dash, &dashboards.DashboardProvisioning{
 		ID:          0,
@@ -548,6 +541,8 @@ func TestGetProvisionedDashboardDataByDashboardID(t *testing.T) {
 		Updated:     provisioningTimestamp,
 	})
 	k8sCliMock.AssertExpectations(t)
+	// only the requested org is searched, not every org
+	k8sCliMock.AssertNumberOfCalls(t, "Search", 1)
 }
 
 func TestGetProvisionedDashboardDataByDashboardUID(t *testing.T) {
