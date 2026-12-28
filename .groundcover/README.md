@@ -10,6 +10,7 @@
 | `gc(build)` | both | groundcover Docker target, plugin bundles, pr/release workflows, Go version; upstream workflows removed |
 | `gc(mm)` fingerprints | mm | `_gc_fingerprint` on alerts (`sender/gc_fingerprint.go`), annotations in rule fingerprint |
 | `gc(mm)` state history | mm | enriched entries, `log_all`, OTLP export, silence IDs, Jinja2 summary (`historian/gc_history.go`, `otel_loki_client.go`, `template/jinja2.go`, `notifier/gc_silences.go`) |
+| `gc(mm)` template expansion | mm | Jinja2 monitor texts are not logged as broken Go templates (`state/gc_expand.go`) |
 | `gc(mm)` threshold | mm | `_gc_configured_threshold` in state values (`state/threshold_extraction.go`) |
 | `gc(mm)` runtime | mm | `disableInstanceStore` toggle, 5m alerting init timeout |
 | `gc(theatre)` permissions | theatre | org admins without org/team write (`api/gc_accesscontrol.go`), editors get alert provisioning |

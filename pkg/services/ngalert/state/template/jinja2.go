@@ -199,6 +199,12 @@ func sandboxedFromString(tmpl string) (*pongo2.Template, error) {
 	return sandboxSet.FromString(tmpl)
 }
 
+// ValidateJinja2 returns an error if tmpl is not a valid Jinja2 template.
+func ValidateJinja2(tmpl string) error {
+	_, err := sandboxedFromString(tmpl)
+	return err
+}
+
 // safeExecute runs tpl.Execute but converts a pongo2 panic into an error. pongo2
 // panics (rather than returning an error) on some malformed expressions — notably an
 // unquoted bracket subscript like {{ labels[key] }} — which would otherwise crash the
